@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetroPerú Conecta | Estaciones de Servicio</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="estaciones">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <span class="brand-badge" aria-hidden="true">PP</span>
+        <h1 class="brand-title">PetroPerú Conecta</h1>
+      </div>
+
+      <nav class="main-nav" aria-label="Segmentos de usuario">
+        <a href="./index.html" class="nav-tab">Conductores</a>
+        <span class="nav-divider" aria-hidden="true">|</span>
+        <a href="./transportistas.html" class="nav-tab">Transportistas</a>
+        <span class="nav-divider" aria-hidden="true">|</span>
+        <a href="./estaciones.html" class="nav-tab active" aria-current="page">Estaciones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container main-content">
+    <div class="page-heading">
+      <h2>Gestión de Abastecimiento</h2>
+      <p class="page-subtitle">Solicitudes a planta, trazabilidad de cisternas y previsión inteligente de inventario</p>
+    </div>
+
+    <!-- Sección 1: Nueva solicitud (Asistente de 3 pasos según boceto) -->
+    <section class="sketch-card" aria-labelledby="titulo-nueva-solicitud">
+      <h3 id="titulo-nueva-solicitud" class="card-title">Nueva solicitud</h3>
+
+      <!-- Indicador de 3 pasos: (1) Datos - (2) Volumen - (3) Revisar -->
+      <div class="stepper-row" role="tablist" aria-label="Pasos de solicitud de abastecimiento">
+        <button type="button" class="step-pill active" data-step="1" role="tab" aria-selected="true">
+          <span class="step-num">1</span> Datos
+        </button>
+        <button type="button" class="step-pill" data-step="2" role="tab" aria-selected="false">
+          <span class="step-num">2</span> Volumen
+        </button>
+        <button type="button" class="step-pill" data-step="3" role="tab" aria-selected="false">
+          <span class="step-num">3</span> Revisar
+        </button>
+      </div>
+
+      <form id="form-nueva-solicitud" class="wizard-body" novalidate>
+        <!-- Paso 1 -->
+        <div class="wizard-step-panel" data-step-panel="1">
+          <div class="editor-grid">
+            <div class="field-group">
+              <label for="sol-estacion">Estación solicitante</label>
+              <input type="text" id="sol-estacion" class="pill-input" value="E.S. Villa El Salvador #04" required />
+            </div>
+            <div class="field-group">
+              <label for="sol-producto">Producto requerido</label>
+              <select id="sol-producto" class="pill-input">
+                <option value="Gasolina 95">Gasolina 95</option>
+                <option value="Gasolina 90">Gasolina 90</option>
+                <option value="Diésel B5 S-50">Diésel B5 S-50</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso 2 -->
+        <div class="wizard-step-panel" data-step-panel="2" hidden>
+          <div class="editor-grid">
+            <div class="field-group">
+              <label for="sol-volumen">Volumen (galones)</label>
+              <input type="number" id="sol-volumen" class="pill-input" value="6000" min="500" max="20000" step="500" required />
+            </div>
+            <div class="field-group">
+              <label for="sol-ventana">Ventana de descarga</label>
+              <select id="sol-ventana" class="pill-input">
+                <option value="Mañana (06:00 - 10:00)">Mañana (06:00 - 10:00)</option>
+                <option value="Tarde (14:00 - 18:00)">Tarde (14:00 - 18:00)</option>
+                <option value="Noche (21:00 - 01:00)">Noche (21:00 - 01:00)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso 3 -->
+        <div class="wizard-step-panel" data-step-panel="3" hidden>
+          <div class="comparison-detail-box" id="resumen-solicitud-box">
+            <p><strong>Resumen de orden a Planta Conchán:</strong></p>
+            <p id="texto-resumen-solicitud">
+              E.S. Villa El Salvador #04 · 6,000 gal de Gasolina 95 · Mañana (06:00 - 10:00).
+            </p>
+          </div>
+        </div>
+
+        <div class="wizard-footer-actions">
+          <button type="button" id="btn-guardar-borrador" class="btn btn-secondary">
+            Guardar borrador
+          </button>
+          <button type="button" id="btn-siguiente-paso" class="btn btn-primary">
+            Siguiente
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Sección 2: Seguimiento de pedidos -->
+    <section class="sketch-card" aria-labelledby="titulo-seguimiento">
+      <h3 id="titulo-seguimiento" class="card-title">Seguimiento de pedidos</h3>
+
+      <div id="lista-pedidos-seguimiento" class="station-pills-list">
+        <button type="button" class="pill-select-btn active" data-order-id="001">
+          <span><strong>Pedido 001</strong> — Confirmado</span>
+          <span class="stock-badge ok">En ruta desde Planta</span>
+        </button>
+      </div>
+
+      <div id="detalle-pedido-box" class="comparison-detail-box" aria-live="polite">
+        <p id="detalle-pedido-texto">
+          <strong>Pedido 001:</strong> Cisterna placa B4X-892 con 8,000 gal de Diésel B5 S-50. Llegada estimada: hoy 14:30 h.
+        </p>
+      </div>
+    </section>
+
+    <!-- Sección 3: Alerta -->
+    <section class="sketch-card alert-card" aria-labelledby="titulo-alerta">
+      <h3 id="titulo-alerta" class="card-title">Alerta</h3>
+
+      <button
+        type="button"
+        id="btn-detalle-alerta"
+        class="alert-pill-banner"
+        aria-expanded="false"
+        aria-controls="panel-alerta-detalle"
+      >
+        <span><strong>Pedido 002</strong> — Retrasado</span>
+        <span class="alert-tag">Ver incidencia</span>
+      </button>
+
+      <div id="panel-alerta-detalle" class="alert-detail-panel" hidden>
+        <p id="texto-incidencia-alerta">
+          Demora de 45 min por congestión vehicular en acceso Panamericana Sur. Nueva ventana estimada: 16:15 h.
+        </p>
+        <button type="button" id="btn-reprogramar-alerta" class="btn btn-primary btn-sm">
+          Confirmar nueva ventana
+        </button>
+      </div>
+    </section>
+
+    <!-- Sección 4: IA: Previsión de abastecimiento -->
+    <section class="sketch-card ai-card" aria-labelledby="titulo-ia-estacion">
+      <div class="ai-header">
+        <h3 id="titulo-ia-estacion" class="card-title">IA: Previsión de abastecimiento</h3>
+        <span class="ai-chip">Demanda Predictiva</span>
+      </div>
+
+      <div class="forecast-rows">
+        <div class="forecast-row">
+          <label for="input-inventario-actual" class="forecast-label">Inventario actual</label>
+          <div class="forecast-input-wrap">
+            <input
+              type="number"
+              id="input-inventario-actual"
+              class="pill-input text-right"
+              value="4200"
+              min="0"
+              max="50000"
+              readonly
+            />
+            <span class="unit-suffix">gal</span>
+          </div>
+        </div>
+
+        <div class="forecast-row">
+          <label for="input-cantidad-sugerida" class="forecast-label">Cantidad sugerida</label>
+          <div class="forecast-input-wrap">
+            <input
+              type="number"
+              id="input-cantidad-sugerida"
+              class="pill-input text-right"
+              value="8500"
+              min="500"
+              max="50000"
+              readonly
+            />
+            <span class="unit-suffix">gal</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="ia-estacion-resultado" class="ai-output-box" aria-live="polite">
+        <p class="ai-output-text" id="ia-est-texto">
+          Con <strong>4,200 gal</strong> en tanque y demanda proyectada de 1,950 gal/día, se sugiere pedir <strong>8,500 gal</strong> para cubrir 6.5 días sin riesgo de quiebre.
+        </p>
+        <span class="ai-status-pill" id="ia-est-estado">Estado: Previsión lista para aprobación</span>
+      </div>
+
+      <div class="ai-actions-row">
+        <button type="button" id="btn-editar-prevision" class="btn btn-secondary">Editar</button>
+        <button type="button" id="btn-aceptar-prevision" class="btn btn-primary">Aceptar</button>
+        <button type="button" id="btn-rechazar-prevision" class="btn btn-outline">Rechazar</button>
+        <button type="button" id="btn-descargar-prevision" class="btn btn-dark">Descargar</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <span>PetroPerú Conecta &copy; 2026 — Portal Estaciones de Servicio</span>
+      <span id="toast-feedback" class="feedback-banner" role="status" aria-live="polite"></span>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

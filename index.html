@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetroPerú Conecta | Conductores</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="conductores">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Encabezado y navegación principal (30% Gris Oscuro + 10% Rojo activo) -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <span class="brand-badge" aria-hidden="true">PP</span>
+        <h1 class="brand-title">PetroPerú Conecta</h1>
+      </div>
+
+      <nav class="main-nav" aria-label="Segmentos de usuario">
+        <a href="./index.html" class="nav-tab active" aria-current="page">Conductores</a>
+        <span class="nav-divider" aria-hidden="true">|</span>
+        <a href="./transportistas.html" class="nav-tab">Transportistas</a>
+        <span class="nav-divider" aria-hidden="true">|</span>
+        <a href="./estaciones.html" class="nav-tab">Estaciones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container main-content">
+    <div class="page-heading">
+      <h2>Encuentra combustible</h2>
+      <p class="page-subtitle">Precios actualizados, comparativa por octanaje y asistencia inteligente</p>
+    </div>
+
+    <!-- Sección 1: Buscar estación -->
+    <section class="sketch-card" aria-labelledby="titulo-buscar-estacion">
+      <h3 id="titulo-buscar-estacion" class="card-title">Buscar estación</h3>
+
+      <form id="form-buscar-estacion" class="inline-search-row" novalidate>
+        <div class="field-group flex-grow">
+          <label for="input-distrito" class="sr-only">Distrito</label>
+          <input
+            type="text"
+            id="input-distrito"
+            name="distrito"
+            class="pill-input"
+            placeholder="Distrito (ej. Villa El Salvador, San Isidro, Surco)"
+            value="Villa El Salvador"
+            list="lista-distritos"
+            required
+          />
+          <datalist id="lista-distritos">
+            <option value="Villa El Salvador"></option>
+            <option value="San Isidro"></option>
+            <option value="Santiago de Surco"></option>
+            <option value="Miraflores"></option>
+            <option value="Los Olivos"></option>
+          </datalist>
+        </div>
+        <button type="submit" class="btn btn-primary">Buscar</button>
+      </form>
+
+      <div id="resultado-estacion-destacada" class="station-highlight-bar" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <strong id="estacion-nombre-precio">Estación A: S/ 15.00</strong>
+        <span class="muted-tag" id="estacion-actualizado">— actualizado hoy (Villa El Salvador)</span>
+      </div>
+    </section>
+
+    <!-- Sección 2: Comparar combustibles -->
+    <section class="sketch-card" aria-labelledby="titulo-comparar">
+      <h3 id="titulo-comparar" class="card-title">Comparar combustibles</h3>
+
+      <div class="fuel-pills-stack" role="group" aria-label="Seleccionar tipo de gasolina">
+        <button
+          type="button"
+          class="pill-select-btn active"
+          data-fuel="95"
+          aria-pressed="true"
+        >
+          <span>Gasolina 95 (Premium)</span>
+          <strong id="precio-g95">S/ 16.50 / gal</strong>
+        </button>
+
+        <button
+          type="button"
+          class="pill-select-btn"
+          data-fuel="90"
+          aria-pressed="false"
+        >
+          <span>Gasolina 90 (Regular)</span>
+          <strong id="precio-g90">S/ 15.00 / gal</strong>
+        </button>
+      </div>
+
+      <div id="detalle-comparador" class="comparison-detail-box" aria-live="polite">
+        <div class="detail-grid">
+          <div>
+            <span class="detail-label">Octanaje recomendado</span>
+            <p class="detail-value" id="comp-motor">Motores modernos / inyección directa</p>
+          </div>
+          <div>
+            <span class="detail-label">Tanque lleno (10 gal)</span>
+            <p class="detail-value" id="comp-tanque">S/ 165.00</p>
+          </div>
+          <div>
+            <span class="detail-label">Rendimiento estimado</span>
+            <p class="detail-value" id="comp-rendimiento">48 km/gal en ciudad</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 3: Consumo responsable -->
+    <section class="sketch-card" aria-labelledby="titulo-consumo">
+      <h3 id="titulo-consumo" class="card-title">Consumo responsable</h3>
+
+      <button
+        type="button"
+        id="btn-eco-conduccion"
+        class="pill-action-banner"
+        aria-expanded="false"
+        aria-controls="panel-eco-tips"
+      >
+        <span>Conduce de forma eficiente</span>
+        <span class="badge-dark" id="eco-badge">Ver consejo (+12% ahorro)</span>
+      </button>
+
+      <div id="panel-eco-tips" class="eco-tips-panel" hidden>
+        <p id="eco-tip-texto">
+          Mantén la presión adecuada de los neumáticos (32 PSI) y evita aceleraciones bruscas para reducir hasta un 12 % el consumo de combustible.
+        </p>
+        <button type="button" id="btn-siguiente-tip" class="btn btn-secondary btn-sm">
+          Siguiente consejo
+        </button>
+      </div>
+    </section>
+
+    <!-- Sección 4: Asistente IA -->
+    <section class="sketch-card ai-card" aria-labelledby="titulo-ia-conductor">
+      <div class="ai-header">
+        <h3 id="titulo-ia-conductor" class="card-title">Asistente IA</h3>
+        <span class="ai-chip">Orientación Inteligente</span>
+      </div>
+
+      <div class="inline-search-row">
+        <div class="field-group flex-grow">
+          <label for="input-modelo-vehiculo" class="sr-only">Modelo vehículo</label>
+          <input
+            type="text"
+            id="input-modelo-vehiculo"
+            class="pill-input"
+            placeholder="Modelo vehículo (ej. Toyota Yaris, Kia Rio)"
+            value="Toyota Yaris 2022"
+          />
+        </div>
+        <button type="button" id="btn-ia-consultar-conductor" class="btn btn-primary">
+          Consultar
+        </button>
+      </div>
+
+      <!-- Panel editable para modificar parámetros IA -->
+      <div id="ia-conductor-editor" class="ai-editor-box" hidden>
+        <div class="editor-grid">
+          <div class="field-group">
+            <label for="select-fuente-ia">Fuente de datos</label>
+            <select id="select-fuente-ia" class="pill-input">
+              <option value="GPS + Precios en tiempo real">GPS + Precios en tiempo real</option>
+              <option value="Historial de consumo personal">Historial de consumo personal</option>
+              <option value="Catálogo técnico fabricante">Catálogo técnico fabricante</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="select-prioridad-conductor">Prioridad</label>
+            <select id="select-prioridad-conductor" class="pill-input">
+              <option value="Ahorro económico">Ahorro económico</option>
+              <option value="Mayor rendimiento motor">Mayor rendimiento motor</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" id="btn-aplicar-mod-conductor" class="btn btn-dark btn-sm">
+          Aplicar cambios
+        </button>
+      </div>
+
+      <div id="ia-conductor-resultado" class="ai-output-box" aria-live="polite">
+        <p class="ai-output-title" id="ia-cond-titulo">
+          Recomendación para Toyota Yaris 2022:
+        </p>
+        <p class="ai-output-text" id="ia-cond-texto">
+          Abastece <strong>Gasolina 95</strong> en <strong>Estación A (Villa El Salvador)</strong> a S/ 16.50/gal. Ahorro proyectado de S/ 14.00 al mes según fuente GPS + Precios en tiempo real.
+        </p>
+        <span class="ai-status-pill" id="ia-cond-estado">Estado: Pendiente de decisión</span>
+      </div>
+
+      <div class="ai-actions-row">
+        <button type="button" id="btn-mod-fuente" class="btn btn-secondary">Mod. fuente</button>
+        <button type="button" id="btn-aceptar-cond" class="btn btn-primary">Aceptar</button>
+        <button type="button" id="btn-descartar-cond" class="btn btn-outline">Descartar</button>
+        <button type="button" id="btn-descargar-cond" class="btn btn-dark">Descargar</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <span>PetroPerú Conecta &copy; 2026 — Portal Conductores</span>
+      <span id="toast-feedback" class="feedback-banner" role="status" aria-live="polite"></span>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

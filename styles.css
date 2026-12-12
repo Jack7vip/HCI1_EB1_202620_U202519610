@@ -1,0 +1,796 @@
+/* ==========================================================================
+   PETROPERÚ CONECTA - SISTEMA DE DISEÑO (REGLA 60-30-10)
+   60% Blanco (#FFFFFF / #F7F8FA) -> Fondos principales y tarjetas limpias
+   30% Gris Oscuro (#26292E / #363A40) -> Encabezado, bloques estructurales, bordes y texto
+   10% Rojo (#D9232E) -> Acciones primarias, pestaña activa y alertas críticas
+   ========================================================================== */
+
+:root {
+  /* 60% Blanco */
+  --color-white: #ffffff;
+  --color-bg-light: #f6f7f9;
+
+  /* 30% Gris Oscuro */
+  --color-dark-primary: #26292e;
+  --color-dark-secondary: #373b42;
+  --color-gray-muted: #595f69;
+  --color-border-gray: #cfd4dc;
+
+  /* 10% Rojo Institucional */
+  --color-red-primary: #d9232e;
+  --color-red-hover: #b31922;
+  --color-red-tint: #fdf2f3;
+
+  /* Estados semánticos accesibles */
+  --color-ok-bg: #e8f5ee;
+  --color-ok-text: #155734;
+  --color-warn-bg: #fff5e6;
+  --color-warn-text: #8a4b00;
+
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 3px 12px rgba(38, 41, 46, 0.06);
+  --transition-fast: 0.18s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--color-bg-light); /* 60% Blanco/Claro */
+  color: var(--color-dark-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Accesibilidad: Skip link y enfoque visible */
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 16px;
+  background: var(--color-red-primary);
+  color: var(--color-white);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  z-index: 1000;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-red-primary);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* ==========================================================================
+   HEADER Y NAVEGACIÓN (30% GRIS OSCURO + 10% ROJO ACTIVO)
+   ========================================================================== */
+.app-header {
+  background-color: var(--color-dark-primary);
+  color: var(--color-white);
+  padding: 18px 0 0;
+  border-bottom: 3px solid var(--color-dark-secondary);
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background-color: var(--color-red-primary);
+  color: var(--color-white);
+  font-weight: 800;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  letter-spacing: 0.5px;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.nav-tab {
+  color: #d1d5db;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 10px 14px;
+  border-bottom: 4px solid transparent;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-tab:hover {
+  color: var(--color-white);
+}
+
+.nav-tab.active {
+  color: var(--color-white);
+  border-bottom-color: var(--color-red-primary); /* 10% Rojo */
+}
+
+.nav-divider {
+  color: #6b7280;
+  user-select: none;
+}
+
+/* ==========================================================================
+   CONTENIDO PRINCIPAL Y JERARQUÍA DE TARJETAS (BOCETOS)
+   ========================================================================== */
+.main-content {
+  flex: 1;
+  padding-top: 22px;
+  padding-bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.page-heading {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.page-heading h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-dark-primary);
+}
+
+.page-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  color: var(--color-gray-muted);
+}
+
+.sketch-card {
+  background-color: var(--color-white); /* 60% Blanco */
+  border: 2px solid var(--color-dark-secondary); /* 30% Gris Oscuro estructural */
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--color-dark-primary);
+}
+
+.card-header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.card-helper-text {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-gray-muted);
+}
+
+/* ==========================================================================
+   CONTROLES PILL, INPUTS Y BOTONES
+   ========================================================================== */
+.inline-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.flex-grow {
+  flex: 1;
+  min-width: 210px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-dark-secondary);
+}
+
+.pill-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1.8px solid var(--color-dark-secondary);
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  color: var(--color-dark-primary);
+  background-color: var(--color-white);
+  transition: border-color var(--transition-fast);
+}
+
+.pill-input:focus {
+  border-color: var(--color-red-primary);
+}
+
+.pill-input[readonly] {
+  background-color: var(--color-bg-light);
+  font-weight: 700;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 7px 15px;
+  font-size: 0.88rem;
+}
+
+/* 10% Rojo - Botones principales */
+.btn-primary {
+  background-color: var(--color-red-primary);
+  color: var(--color-white);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-red-hover);
+}
+
+/* 30% Gris Oscuro - Botones secundarios / de acción estructurada */
+.btn-dark {
+  background-color: var(--color-dark-primary);
+  color: var(--color-white);
+}
+
+.btn-dark:hover {
+  background-color: var(--color-dark-secondary);
+}
+
+.btn-secondary {
+  background-color: var(--color-bg-light);
+  color: var(--color-dark-primary);
+  border-color: var(--color-dark-secondary);
+}
+
+.btn-secondary:hover {
+  background-color: #e6e9ef;
+}
+
+.btn-outline {
+  background-color: var(--color-white);
+  color: var(--color-dark-secondary);
+  border-color: var(--color-border-gray);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-dark-primary);
+  color: var(--color-dark-primary);
+}
+
+/* ==========================================================================
+   ELEMENTOS DE BOCETO: BARRAS DESTACADAS, PILLS Y DETALLES
+   ========================================================================== */
+.station-highlight-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background-color: var(--color-dark-primary); /* 30% Gris Oscuro */
+  color: var(--color-white);
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #22c55e;
+  flex-shrink: 0;
+}
+
+.muted-tag {
+  color: #d1d5db;
+  font-size: 0.88rem;
+}
+
+.fuel-pills-stack,
+.station-pills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pill-select-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1.8px solid var(--color-dark-secondary);
+  background-color: var(--color-white);
+  color: var(--color-dark-primary);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--transition-fast);
+}
+
+.pill-select-btn:hover {
+  background-color: var(--color-bg-light);
+}
+
+.pill-select-btn.active {
+  background-color: var(--color-dark-primary); /* 30% Gris Oscuro activo */
+  color: var(--color-white);
+  border-color: var(--color-dark-primary);
+}
+
+.comparison-detail-box {
+  background-color: var(--color-bg-light);
+  border-left: 4px solid var(--color-dark-secondary);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.92rem;
+}
+
+.comparison-detail-box p {
+  margin: 0;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.detail-label {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--color-gray-muted);
+  font-weight: 700;
+}
+
+.detail-value {
+  margin: 2px 0 0;
+  font-weight: 700;
+  color: var(--color-dark-primary);
+}
+
+/* Badges */
+.badge-dark {
+  background-color: var(--color-dark-secondary);
+  color: var(--color-white);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.stock-badge {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.stock-badge.ok {
+  background-color: var(--color-ok-bg);
+  color: var(--color-ok-text);
+}
+
+.stock-badge.warn {
+  background-color: var(--color-warn-bg);
+  color: var(--color-warn-text);
+}
+
+/* Consumo Responsable */
+.pill-action-banner {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1.8px solid var(--color-dark-secondary);
+  background-color: var(--color-white);
+  color: var(--color-dark-primary);
+  font-size: 0.96rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.eco-tips-panel {
+  background-color: var(--color-bg-light);
+  padding: 12px 16px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+}
+
+.eco-tips-panel[hidden] {
+  display: none;
+}
+
+.eco-tips-panel p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   TRANSPORTISTAS: RUTA Y MODO SIN CONEXIÓN
+   ========================================================================== */
+.route-inputs-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.right-action-row,
+.offline-actions-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.offline-indicator {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-ok-bg);
+  color: var(--color-ok-text);
+}
+
+.offline-indicator.is-offline {
+  background-color: var(--color-warn-bg);
+  color: var(--color-warn-text);
+}
+
+/* ==========================================================================
+   ESTACIONES: STEPPER DE 3 PASOS, ALERTAS Y PREVISIÓN
+   ========================================================================== */
+.stepper-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.step-pill {
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-border-gray);
+  background-color: var(--color-bg-light);
+  color: var(--color-dark-secondary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.step-pill.active {
+  background-color: var(--color-dark-primary);
+  color: var(--color-white);
+  border-color: var(--color-dark-primary);
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--color-red-primary);
+  color: var(--color-white);
+  font-size: 0.78rem;
+}
+
+.wizard-footer-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+/* Alerta 10% Rojo */
+.alert-card {
+  border-color: var(--color-red-primary);
+}
+
+.alert-pill-banner {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-red-primary);
+  background-color: var(--color-red-tint);
+  color: var(--color-dark-primary);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.alert-tag {
+  background-color: var(--color-red-primary);
+  color: var(--color-white);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.alert-detail-panel {
+  background-color: var(--color-red-tint);
+  padding: 12px 16px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+}
+
+.alert-detail-panel[hidden] {
+  display: none;
+}
+
+.alert-detail-panel p {
+  margin: 0;
+}
+
+/* Previsión de abastecimiento */
+.forecast-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.forecast-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.forecast-label {
+  font-weight: 700;
+  color: var(--color-dark-primary);
+  min-width: 150px;
+}
+
+.forecast-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 280px;
+}
+
+.unit-suffix {
+  font-weight: 700;
+  color: var(--color-gray-muted);
+}
+
+/* ==========================================================================
+   MÓDULOS DE INTELIGENCIA ARTIFICIAL (COMPARTIDOS EN LAS 3 PANTALLAS)
+   ========================================================================== */
+.ai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ai-chip {
+  background-color: var(--color-dark-primary);
+  color: var(--color-white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.ai-editor-box {
+  background-color: var(--color-bg-light);
+  border: 1.5px dashed var(--color-dark-secondary);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ai-editor-box[hidden] {
+  display: none;
+}
+
+.editor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.ai-output-box {
+  background-color: var(--color-bg-light);
+  border: 1.5px solid var(--color-border-gray);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-output-title {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-dark-primary);
+}
+
+.ai-output-text {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--color-dark-secondary);
+}
+
+.ai-status-pill {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-gray);
+  color: var(--color-dark-primary);
+}
+
+.ai-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   FOOTER Y FEEDBACK INTERACTIVO (30% GRIS OSCURO)
+   ========================================================================== */
+.app-footer {
+  background-color: var(--color-dark-primary);
+  color: #e5e7eb;
+  padding: 16px 0;
+  font-size: 0.88rem;
+  margin-top: auto;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.feedback-banner {
+  color: var(--color-white);
+  font-weight: 700;
+  background-color: var(--color-red-primary);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+}
+
+.feedback-banner:empty {
+  display: none;
+}
+
+@media (max-width: 540px) {
+  .ai-actions-row .btn {
+    flex: 1 1 45%;
+  }
+}
